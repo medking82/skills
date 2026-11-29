@@ -1180,8 +1180,8 @@
     },
     "impeccable/upstream/guide.md": {
       "source": "skills/impeccable/upstream/guide.md",
-      "source_sha256": "0189a38e7190e66a938aa987b69709f27742d027fac11c940ffa8fe943fbc557",
-      "sha256": "0189a38e7190e66a938aa987b69709f27742d027fac11c940ffa8fe943fbc557"
+      "source_sha256": "b69d3f062ce53334a5527415e68a970e3c01ef84ad7513ca1c062e21bad2bbc7",
+      "sha256": "b69d3f062ce53334a5527415e68a970e3c01ef84ad7513ca1c062e21bad2bbc7"
     },
     "impeccable/upstream/reference/adapt.md": {
       "source": "skills/impeccable/upstream/reference/adapt.md",
@@ -1435,8 +1435,8 @@
     },
     "impeccable/upstream/scripts/VERSION": {
       "source": "skills/impeccable/upstream/scripts/VERSION",
-      "source_sha256": "52be6f5d9d6c95e7f5bf4ec77caa5aa5971caabeb3296aa66fe9e82dd07da6f8",
-      "sha256": "52be6f5d9d6c95e7f5bf4ec77caa5aa5971caabeb3296aa66fe9e82dd07da6f8"
+      "source_sha256": "0f9308157252811225ec7c4ee712f99b65fc528a55ed01207d6523c664979fb4",
+      "sha256": "0f9308157252811225ec7c4ee712f99b65fc528a55ed01207d6523c664979fb4"
     },
     "impeccable/upstream/scripts/command-metadata.json": {
       "source": "skills/impeccable/upstream/scripts/command-metadata.json",
@@ -1455,8 +1455,8 @@
     },
     "impeccable/upstream/scripts/engine-checksums.txt": {
       "source": "skills/impeccable/upstream/scripts/engine-checksums.txt",
-      "source_sha256": "e514889a77d22ff8e7e5bea929fb1d8d69a3a0aded0be673a672b4317c99cc95",
-      "sha256": "e514889a77d22ff8e7e5bea929fb1d8d69a3a0aded0be673a672b4317c99cc95"
+      "source_sha256": "bf12191ec220def327f9369f19e62570e6ff8b161b277d96aa0d704095f3997a",
+      "sha256": "bf12191ec220def327f9369f19e62570e6ff8b161b277d96aa0d704095f3997a"
     },
     "impeccable/upstream/scripts/impeccable": {
       "source": "skills/impeccable/upstream/scripts/impeccable",
@@ -1495,8 +1495,8 @@
     },
     "impeccable/upstream/source.json": {
       "source": "skills/impeccable/upstream/source.json",
-      "source_sha256": "941c3183bd5cee56623600a14e58f4b7b89ac33ce3e7f55051d8b8a4eba48395",
-      "sha256": "941c3183bd5cee56623600a14e58f4b7b89ac33ce3e7f55051d8b8a4eba48395"
+      "source_sha256": "493ab1066d4c62d0cb4f7d122c611a2d7a8013ed5bf2e9c6310a3dbb937fb6d7",
+      "sha256": "493ab1066d4c62d0cb4f7d122c611a2d7a8013ed5bf2e9c6310a3dbb937fb6d7"
     },
     "improve-animations/guide.md": {
       "source": "skills/improve-animations/SKILL.md",
