@@ -161,8 +161,9 @@ $python = (Get-Command python.exe -CommandType Application).Source
 `tests/test_impeccable_workflows.py` runs the real workflow shell using native Git
 Bash on Windows (bash on Linux), offline synthetic repositories, mocked API replies,
 and local bare publication targets. It covers ancestry rejection, complete shallow
-sparse checkout, preserved history, no-op repeats, workflow review stops, conflict
-abort, complete generated-reference staging, and concurrent push rejection. No
+sparse checkout, preserved history, no-op repeats, retention of the fork's workflow
+tree (including modify/delete conflicts), aborts on conflicts outside that tree,
+complete generated-reference staging, and concurrent push rejection. No
 credential or GitHub mutation is needed. Fork-specific tests use the canonical
 sibling workflow, or `IMPECCABLE_FORK_WORKFLOW`; they explicitly skip if unavailable
 in a Skills-only CI checkout. Hosted Actions still require a real run to verify

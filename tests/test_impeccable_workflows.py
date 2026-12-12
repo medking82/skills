@@ -154,31 +154,49 @@ class ForkMergeTests(WorkflowFixtures):
 
     def test_fast_forward_preserves_existing_history(self):
         self.git(self.fork, "reset", "--hard", "HEAD^")
+        before = self.head(self.fork)
         self.write(self.source, "reference/new.md", "upstream\n")
         upstream = self.commit(self.source)
         self.sync()
-        self.assertEqual(self.head(self.fork), upstream)
+        self.assertEqual(self.git(self.fork, "show", "-s", "--format=%P").stdout.split(), [before, upstream])
+        self.assertEqual(self.git(self.fork, "rev-parse", "HEAD^{tree}").stdout,
+                         self.git(self.source, "rev-parse", "HEAD^{tree}").stdout)
 
-    def test_workflow_add_edit_delete_and_rename_stop_before_merge(self):
+    def test_workflow_edits_preserve_fork_tree_and_take_content(self):
         base = self.head(self.source)
-        for operation in ("add", "edit", "delete", "rename"):
+        for operation in ("add", "edit", "delete", "rename", "deleted_in_fork"):
             with self.subTest(operation=operation):
                 self.git(self.source, "reset", "--hard", base)
+                self.git(self.fork, "reset", "--hard", self.initial)
+                self.write(self.source, "reference/new.md", "upstream\n")
                 if operation == "add":
                     self.write(self.source, ".github/workflows/new.yml", "name: New\n")
+                elif operation == "deleted_in_fork":
+                    self.git(self.fork, "rm", ".github/workflows/inherited.yml")
+                    self.commit(self.fork)
+                    self.write(self.source, ".github/workflows/inherited.yml", "name: Changed\n")
                 elif operation == "edit":
                     self.write(self.source, ".github/workflows/inherited.yml", "name: Changed\n")
                 elif operation == "delete":
                     self.git(self.source, "rm", ".github/workflows/inherited.yml")
                 else:
-                    self.git(self.source, "mv", ".github/workflows/inherited.yml", "moved.yml")
-                self.commit(self.source)
-                result = self.sync(check=False)
-                self.assertNotEqual(result.returncode, 0)
-                self.assertIn("workflow changes need review", result.stderr)
-                self.assertEqual(self.head(self.fork), self.initial)
+                    self.git(self.source, "mv", ".github/workflows/inherited.yml", ".github/workflows/moved.yml")
+                upstream = self.commit(self.source)
+                before = self.head(self.fork)
+                self.sync()
+                self.assertEqual(self.git(self.fork, "show", "-s", "--format=%P").stdout.split(), [before, upstream])
+                self.assertEqual(self.git(self.fork, "rev-parse", "HEAD:.github/workflows").stdout,
+                                 self.git(self.fork, "rev-parse", before + ":.github/workflows").stdout)
+                self.assertEqual((self.fork / "reference/new.md").read_text(), "upstream\n")
                 self.assertEqual(self.head(self.remote), self.initial)
                 self.assertEqual(self.git(self.fork, "status", "--porcelain").stdout, "")
+
+    def test_directory_move_conflict_outside_workflows_aborts(self):
+        self.git(self.source, "mv", ".github/workflows/inherited.yml", "moved.yml")
+        self.commit(self.source)
+        self.assertNotEqual(self.sync(check=False).returncode, 0)
+        self.assertEqual(self.head(self.fork), self.initial)
+        self.assertEqual(self.git(self.fork, "status", "--porcelain").stdout, "")
 
     def test_conflict_aborts_without_publishing(self):
         self.write(self.fork, "README.md", "fork\n")

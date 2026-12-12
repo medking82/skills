@@ -7,7 +7,7 @@ description: Survey a codebase's animation and motion code as a senior motion ad
 
 An advisor skill modeled on the audit-then-plan workflow: use the capable model for the part where judgment compounds — understanding the codebase's motion, deciding what's worth fixing, writing the spec — and hand execution to any agent, including cheaper models.
 
-It does ONE thing: survey animation and motion code, then produce prioritized findings and implementation plans. It does not review a single diff (that's `review-animations`), and it does not implement fixes itself.
+It does one thing: survey animation and motion code, then produce prioritized findings and implementation plans. It does not review a single diff (that's `review-animations`), and it does not implement fixes itself.
 
 ## Operating Posture
 
@@ -70,7 +70,7 @@ Effort controls coverage, not a required number of agents or findings. Zero find
 
 ### Phase 3 — Vet, prioritize, confirm
 
-Re-read the cited code for every finding yourself. Reject anything that is by-design, mis-attributed, duplicated, or exempt (e.g. `transform-origin: center` on a modal is correct; a long duration on a marketing page can be fine). Never present a finding you haven't confirmed at its file:line.
+Grep hits and subagent reports are often wrong, so check each finding against the code at its file:line before it goes in the table. Reject anything that is by-design, mis-attributed, duplicated, or exempt (e.g. `transform-origin: center` on a modal is correct; a long duration on a marketing page can be fine).
 
 Present vetted findings as one table, ordered by leverage (impact ÷ effort):
 

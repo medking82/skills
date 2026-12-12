@@ -110,6 +110,8 @@ Examples are routing expectations, not a claim that a model has been tested:
 | Build or fix web drag, swipe, sheet, drawer, fling or hold-to-confirm interactions that must track the finger and stay interruptible | [gestures](references/gestures/guide.md) |
 | Implement React Native / Expo motion, gestures or haptics | [animate-expo](references/animate-expo/guide.md) |
 | Fix janky or dropping-frame web animation, or work inside the frame budget | [animation-performance](references/animation-performance/guide.md) |
+| Diagnose or fix layout shifts during loading or interaction | [fix-layout-shift](references/fix-layout-shift/guide.md) |
+| Fix motion that jumps or ignores input when interrupted | [interrupt-ui](references/interrupt-ui/guide.md) |
 | Remove excessive or unnecessary motion | [remove-animations](references/remove-animations/guide.md) |
 | Name a described animation or effect | [animation-vocabulary](references/animation-vocabulary/guide.md) |
 | Apple interaction principles, springs, materials, typography or iPhone Home Screen apps | [apple-design](references/apple-design/guide.md) |

@@ -4,7 +4,7 @@
   "modes": {
     "animate": {
       "entrypoint": "skills/animate/SKILL.md",
-      "source_sha256": "f96ca2599c157a2b16ac26ece87063c12eee71f46ea5d1b2160843f06ce0ed2d",
+      "source_sha256": "df86a66ce7754a78f1f2ddca12353bac70a1be6ea4bd502c5e5baf587e0e5fd6",
       "guide": "animate/guide.md",
       "description": "Build an animation from scratch, making the decisions in the order that determines whether it feels right — should it animate at all, what purpose, which tool, which properties, which curve and duration, how it interrupts, how it exits. Writes the implementation. Use when asked to animate something, add motion, make a component feel alive, or build a transition. For critiquing existing motion use review-animations; for auditing a whole codebase use improve-animations.",
       "allow_implicit_invocation": true
@@ -18,7 +18,7 @@
     },
     "animation-performance": {
       "entrypoint": "skills/animation-performance/SKILL.md",
-      "source_sha256": "6481e7a611b54c0d1d229ac3ac516c05648e63aa79de88c0a1bdc5ae2666ab80",
+      "source_sha256": "fddda1077634eed8b4e1fdcfd52d47ae5f5d095d0d2610d65943a32a4eb1d099",
       "guide": "animation-performance/guide.md",
       "description": "Keep web animations inside the frame budget — animate composite-only properties, keep motion off the main thread when the page is busy, and find the cause when an animation drops frames. Use when an animation is janky, choppy, stutters, or drops frames; when choosing which property to animate; when deciding between CSS and JS animation on performance grounds; or when reaching for `will-change` or GPU layers. For choosing easing, duration, or whether to animate at all use animate; for reviewing motion as a whole use review-animations.",
       "allow_implicit_invocation": true
@@ -39,7 +39,7 @@
     },
     "ask-emil": {
       "entrypoint": "skills/ask-emil/SKILL.md",
-      "source_sha256": "b5e58613f5e2788ff052ac9495ae4b428fe96b1328d499f2e9515c542159ccb6",
+      "source_sha256": "4632f92727c9f32bc4f936b5de98967a106f1172b316f27088c60fd463369f64",
       "guide": "ask-emil/guide.md",
       "description": "Explicitly ask which skill or flow fits your situation. A router over the skills in this repo.",
       "allow_implicit_invocation": false
@@ -53,14 +53,14 @@
     },
     "break-ui": {
       "entrypoint": "skills/break-ui/SKILL.md",
-      "source_sha256": "fb126d176f3b6bf7dfe71f2ae6620ab3dd81e6282c672a1801720055addfce18",
+      "source_sha256": "31f8e9444a89707380edb4969a476bfc55801cd18f72c5b0870912a68f8d2387",
       "guide": "break-ui/guide.md",
       "description": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to \"try the worst case\". For visual design critique use emil-design-eng; for motion use review-animations.",
       "allow_implicit_invocation": false
     },
     "choreograph": {
       "entrypoint": "skills/choreograph/SKILL.md",
-      "source_sha256": "0a6802bb2fd5a3993842d48332b8ab56ae5bab369ffa8700f85f6fcff56b8478",
+      "source_sha256": "1f8de7bc468529709fee8ff8be25c0228012b4780f332cb04071b44262c7d2f6",
       "guide": "choreograph/guide.md",
       "description": "Coordinate several elements that animate together — decide what moves, in what order, how much they overlap, and what stays still — so a group reads as one intentional motion instead of a pile of separate animations. Use when building or fixing a staggered list, a hero entrance, a view swap inside a container, a multi-step flow, an element leaving while its siblings close the gap, a morph between rich states, or any interaction with several moving parts (icon + background + lines, panel + content, items flying into a target). Triggers on — stagger, sequence, choreography, \"one after another\", crossfade, AnimatePresence mode, hero entrance, multi-step, useAnimate, \"feels mechanical\", \"too much going on\", \"feels slow to open\".",
       "allow_implicit_invocation": true
@@ -74,16 +74,23 @@
     },
     "find-animation-opportunities": {
       "entrypoint": "skills/find-animation-opportunities/SKILL.md",
-      "source_sha256": "b2e9dfd7718484611978ee7c447a223d1588b62d07b10890a264653f5bc16c1e",
+      "source_sha256": "4ad6a75c47e645432647b42287d825ba14f9e40d2ceaa995a09662076d751d4b",
       "guide": "find-animation-opportunities/guide.md",
       "description": "Search a codebase or UI for places that don't animate but should, and reject everything that shouldn't. Read-only; it proposes motion with exact values, it does not implement it. Use when the user asks \"what could be animated here?\" or wants to \"make this feel more alive\". For fixing existing animations, use improve-animations or review-animations instead.",
       "allow_implicit_invocation": true
     },
+    "fix-layout-shift": {
+      "entrypoint": "skills/fix-layout-shift/SKILL.md",
+      "source_sha256": "c21a7b2edf1628baf16bdb55daee5f170d4d7aae77c82244aa3f04f58fae366c",
+      "guide": "fix-layout-shift/guide.md",
+      "description": "Find and fix every layout shift in an app — content that jumps when fonts, images, or data arrive, buttons that move right before you click them, text that changes width when a number updates, and shifts that happen after interaction, not just on load. Loads every page on a slow connection with the cache disabled at mobile and desktop widths, records each shift with the elements that moved, fixes the cause instead of the symptom, and records a before/after video of every fix. Use when asked to find, audit, or fix layout shift, CLS, jumping or jumpy content, janky loading, \"the button moved when I clicked\", or flicker on load. For motion that feels wrong use review-animations; for dropped frames use animation-performance.",
+      "allow_implicit_invocation": true
+    },
     "gestures": {
       "entrypoint": "skills/gestures/SKILL.md",
-      "source_sha256": "1928c86cce924a2a178ddd156ba5ed0f184665a1f95b549724ffb5ae703e994f",
+      "source_sha256": "a5eed4d371a44e9e1f530dd266d8ba047dafb6f1a5a4b17b1e4bd842a6c5ed9f",
       "guide": "gestures/guide.md",
-      "description": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture — drawers, sheets, swipe-to-dismiss toasts and cards, drag-to-reorder, pull-to-refresh, hold-to-confirm — or when a gesture feels laggy, disconnected from the finger, jumps on release, or can't be caught mid-animation. Triggers on — gesture, drag, swipe, fling, sheet, snap points, Vaul, Motion drag props, rubber-band, pull to refresh, hold to delete, touch-action, \"doesn't follow my finger\", \"jumps when I let go\", \"can't grab it mid-animation\".",
+      "description": "Build drag, swipe, and sheet interactions that track the finger 1:1 and stay interruptible. Use when building or fixing anything the user drags, swipes, flings, holds, or dismisses with a gesture — drawers, sheets, swipe-to-dismiss toasts and cards, drag-to-reorder, pull-to-refresh, hold-to-confirm — or when a gesture feels laggy, disconnected from the finger, jumps on release, or can't be caught mid-animation. Triggers on — gesture, drag, swipe, fling, sheet, snap points, Base UI Drawer, Vaul, Motion drag props, rubber-band, pull to refresh, hold to delete, touch-action, \"doesn't follow my finger\", \"jumps when I let go\", \"can't grab it mid-animation\".",
       "allow_implicit_invocation": true
     },
     "hallmark": {
@@ -102,49 +109,56 @@
     },
     "improve-animations": {
       "entrypoint": "skills/improve-animations/SKILL.md",
-      "source_sha256": "98ac08583550822c5cf3f234ac5608ee1b8e401de294f4eb93abe65f04d20bc0",
+      "source_sha256": "34a73833924b4e8afe717c6030ffc826a766beb2319af9b5b9e4116ff87e72bf",
       "guide": "improve-animations/guide.md",
       "description": "Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to \"improve the animations\", \"audit the motion\", \"make this app feel better\", or wants a roadmap of animation fixes rather than a review of a single diff.",
       "allow_implicit_invocation": true
     },
+    "interrupt-ui": {
+      "entrypoint": "skills/interrupt-ui/SKILL.md",
+      "source_sha256": "4a6b1d898a91b5a2c55ebfc048f6841aff02d391ed10c0012b4fa9936eab344a",
+      "guide": "interrupt-ui/guide.md",
+      "description": "Make every animation interruptible — interrupt each one halfway, find the ones that jump, restart, ignore clicks, or block the page, and fix the cause. Use when an animation jumps or restarts when triggered quickly, when a dialog, menu, or drawer can't be closed while it's opening, when clicks are ignored until an animation finishes, or when asked to check whether animations are interruptible. For building a drag or swipe from scratch use gestures; for reviewing easing and duration use review-animations.",
+      "allow_implicit_invocation": true
+    },
     "learn-taste": {
       "entrypoint": "skills/learn-taste/SKILL.md",
-      "source_sha256": "115897a0914197a6ec00ae2fb948c62b5439dcb847b52b05c2d451a998f4b5e2",
+      "source_sha256": "31c18c1aba944306f8287d6cca7b9322439f6dea3e6da84b156a7f09182f0f06",
       "guide": "learn-taste/guide.md",
       "description": "Turn the design corrections a user made during a session into rules the next agent follows. Collects every correction (explicit ones, edits the user made to files you wrote, repeated nudges, reverts), generalizes each to the right level, confirms the why, and writes it as rule plus reason into the project's DESIGN.md, a project skill, or a lint check. Only runs when explicitly invoked.",
       "allow_implicit_invocation": false
     },
     "mobile-native": {
       "entrypoint": "skills/mobile-native/SKILL.md",
-      "source_sha256": "971e1838238ddcf2b7562397e9632b428cd6226014dcd220bb42c15ea812f56f",
+      "source_sha256": "c0aea2fa96e48692e1b9c81983519810b88c28f45aed8f210195ad946114a5de",
       "guide": "mobile-native/guide.md",
       "description": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or reviewed on mobile, when something \"works in Chrome but feels wrong on my phone\", when building a PWA, a bottom sheet, a carousel, a full-screen layout, or any touch interaction. For motion itself use animate; for React Native use animate-expo.",
       "allow_implicit_invocation": true
     },
     "pick-ui-library": {
       "entrypoint": "skills/pick-ui-library/SKILL.md",
-      "source_sha256": "c162aa883d0e98828bcba22cc2ef8e261c383cad202e840c4178b8ddf88cf1a8",
+      "source_sha256": "af1a4dc45818adb1f50ddec6ee3e5d725008ebcc22b404df7a20cf3d5a1dfa29",
       "guide": "pick-ui-library/guide.md",
       "description": "Pick the right library for a given frontend task from a curated, opinionated list — numbers, OTP inputs, charts, command menus, virtualization, drag and drop, toasts, state, styling, and more. Only runs when explicitly invoked; it does not trigger on its own.",
       "allow_implicit_invocation": false
     },
     "prototype": {
       "entrypoint": "skills/prototype/SKILL.md",
-      "source_sha256": "45f4ca779ac7435132104780c35269bfd598992c83942bb49048a49f9f4d69ab",
+      "source_sha256": "9048cf357c72ec8e8ad3705365085065895244a183d0b73362cd6ef5a1f3a3ed",
       "guide": "prototype/guide.md",
       "description": "Build multiple genuinely different versions of a UI piece you describe, rendered behind a visual picker so you can flip through them live and promote the one that feels right. Only runs when explicitly invoked; it does not trigger on its own.",
       "allow_implicit_invocation": false
     },
     "remove-animations": {
       "entrypoint": "skills/remove-animations/SKILL.md",
-      "source_sha256": "228d98a3d05637f2ff8fc2d1c2bd88c14783c8c901105cac39a7ae24a4d3e408",
+      "source_sha256": "31a729f8956b9823457ac88cd4d9e0a347858c26a5a67ca9a2aad6615c500894",
       "guide": "remove-animations/guide.md",
       "description": "Find the animations an interface doesn't need and remove them — motion on keyboard actions, high-frequency surfaces, functional data, and decoration with no purpose — then clean up what they leave behind. Edits code, but only to subtract; it never adds or retunes motion. Use when the user says the app \"feels slow\", \"has too much animation\", \"feels over-animated\", wants to \"tone down the motion\", or asks what animations to remove. For finding places that should animate, use find-animation-opportunities; for fixing animations that should stay, use improve-animations or review-animations.",
       "allow_implicit_invocation": true
     },
     "review-animations": {
       "entrypoint": "skills/review-animations/SKILL.md",
-      "source_sha256": "35b842495bd9ef1be7a36225a0a73513eee84631da9633d3217964a2d88e0100",
+      "source_sha256": "846b1e1180345225e773ebdb7ef97c92fe3847ab1081b5f8ef71a9511c42efcc",
       "guide": "review-animations/guide.md",
       "description": "Review existing animation and motion code for purpose, responsiveness, interruption, performance, and accessibility. Use when explicitly asked to critique motion or review an animation diff; report evidence and verification gaps.",
       "allow_implicit_invocation": false
@@ -160,8 +174,8 @@
   "files": {
     "animate/guide.md": {
       "source": "skills/animate/SKILL.md",
-      "source_sha256": "f96ca2599c157a2b16ac26ece87063c12eee71f46ea5d1b2160843f06ce0ed2d",
-      "sha256": "3fbc62be82f90514af42d33bf02cc64d92f9b54b44409f5907c70b371c1c330e"
+      "source_sha256": "df86a66ce7754a78f1f2ddca12353bac70a1be6ea4bd502c5e5baf587e0e5fd6",
+      "sha256": "e0446ccac81d57bd98abe65a5138b6dfeba254733fd95a0bf1457dc8568847ed"
     },
     "animate/RECIPES.md": {
       "source": "skills/animate/RECIPES.md",
@@ -180,8 +194,8 @@
     },
     "animation-performance/guide.md": {
       "source": "skills/animation-performance/SKILL.md",
-      "source_sha256": "6481e7a611b54c0d1d229ac3ac516c05648e63aa79de88c0a1bdc5ae2666ab80",
-      "sha256": "6a65c9d40ca41b325ac9d26f1a50c0a38371e76c1dc1ffcd90d6486a0f2dc277"
+      "source_sha256": "fddda1077634eed8b4e1fdcfd52d47ae5f5d095d0d2610d65943a32a4eb1d099",
+      "sha256": "a2c8a2c21b5d608bd38f40a92bb3081143425459538f1650d6a2ceeb9cee5d7f"
     },
     "animation-vocabulary/guide.md": {
       "source": "skills/animation-vocabulary/SKILL.md",
@@ -220,8 +234,8 @@
     },
     "ask-emil/guide.md": {
       "source": "skills/ask-emil/SKILL.md",
-      "source_sha256": "b5e58613f5e2788ff052ac9495ae4b428fe96b1328d499f2e9515c542159ccb6",
-      "sha256": "edfe29ad7b6a570ec6d8a9cbfd996c3baba562ce81de4bee3b676cac2ad158da"
+      "source_sha256": "4632f92727c9f32bc4f936b5de98967a106f1172b316f27088c60fd463369f64",
+      "sha256": "9b3bf57f57d7b8fb1fe35dea8d0f00e34a668ab898a686fc64477730431b9d44"
     },
     "ask-sonner/guide.md": {
       "source": "skills/ask-sonner/SKILL.md",
@@ -235,8 +249,8 @@
     },
     "break-ui/guide.md": {
       "source": "skills/break-ui/SKILL.md",
-      "source_sha256": "fb126d176f3b6bf7dfe71f2ae6620ab3dd81e6282c672a1801720055addfce18",
-      "sha256": "50b68f640cdc046d1326eca79da44864b208bbe0c8385b72376126b1e4362b4c"
+      "source_sha256": "31f8e9444a89707380edb4969a476bfc55801cd18f72c5b0870912a68f8d2387",
+      "sha256": "49c50f04092d9ee67e42343ed932391a363799a6ca451cfd4458f1b21ab235f2"
     },
     "break-ui/CATALOG.md": {
       "source": "skills/break-ui/CATALOG.md",
@@ -245,8 +259,8 @@
     },
     "choreograph/guide.md": {
       "source": "skills/choreograph/SKILL.md",
-      "source_sha256": "0a6802bb2fd5a3993842d48332b8ab56ae5bab369ffa8700f85f6fcff56b8478",
-      "sha256": "34b561a5ed2b1d8975128ea9e50dd2de774eaf5a8a3883518759e4bef71cc518"
+      "source_sha256": "1f8de7bc468529709fee8ff8be25c0228012b4780f332cb04071b44262c7d2f6",
+      "sha256": "3d9d88d2029f59637ceaeb4c520afec6cb3e7d316736f981cc20f5eeb87ff226"
     },
     "choreograph/RECIPES.md": {
       "source": "skills/choreograph/RECIPES.md",
@@ -260,18 +274,28 @@
     },
     "emil-design-eng/references/craft-guide.md": {
       "source": "skills/emil-design-eng/references/craft-guide.md",
-      "source_sha256": "fe15bf371be49f58b3eb61d55139db2326c6ae15e950bacd3d4011af59873101",
-      "sha256": "fe15bf371be49f58b3eb61d55139db2326c6ae15e950bacd3d4011af59873101"
+      "source_sha256": "1da8e44ae60652439c010bad69975954e89f4faf65f1465a611a12a5765376a9",
+      "sha256": "1da8e44ae60652439c010bad69975954e89f4faf65f1465a611a12a5765376a9"
     },
     "find-animation-opportunities/guide.md": {
       "source": "skills/find-animation-opportunities/SKILL.md",
-      "source_sha256": "b2e9dfd7718484611978ee7c447a223d1588b62d07b10890a264653f5bc16c1e",
-      "sha256": "9f319f850ea14415c388c82896c38d8bab389507f6b98143ca8b273ff387eef2"
+      "source_sha256": "4ad6a75c47e645432647b42287d825ba14f9e40d2ceaa995a09662076d751d4b",
+      "sha256": "27fb89ce52d2d660269f39f1421aff25b7ef923a4f3c86c00dff1db9340ada44"
+    },
+    "fix-layout-shift/guide.md": {
+      "source": "skills/fix-layout-shift/SKILL.md",
+      "source_sha256": "c21a7b2edf1628baf16bdb55daee5f170d4d7aae77c82244aa3f04f58fae366c",
+      "sha256": "cde518616a0625bcef9285a927ba762772baa9bce5579dd13cbcbdaa1bcd481a"
+    },
+    "fix-layout-shift/CATALOG.md": {
+      "source": "skills/fix-layout-shift/CATALOG.md",
+      "source_sha256": "f283431a0660940023155c79b1d09257567083a3ad64cc8be68e98d2972ffd05",
+      "sha256": "f283431a0660940023155c79b1d09257567083a3ad64cc8be68e98d2972ffd05"
     },
     "gestures/guide.md": {
       "source": "skills/gestures/SKILL.md",
-      "source_sha256": "1928c86cce924a2a178ddd156ba5ed0f184665a1f95b549724ffb5ae703e994f",
-      "sha256": "6650adc7b12cde9e1f45986b9af11118bd7cc414d82b922fbb7eb2c55da37ebb"
+      "source_sha256": "a5eed4d371a44e9e1f530dd266d8ba047dafb6f1a5a4b17b1e4bd842a6c5ed9f",
+      "sha256": "fbb66f725ddf9d6d130d15acd51a379b1693f5cda5c2a9d3b5bb2b0d83322f2b"
     },
     "hallmark/guide.md": {
       "source": "skills/hallmark/SKILL.md",
@@ -1500,8 +1524,8 @@
     },
     "improve-animations/guide.md": {
       "source": "skills/improve-animations/SKILL.md",
-      "source_sha256": "98ac08583550822c5cf3f234ac5608ee1b8e401de294f4eb93abe65f04d20bc0",
-      "sha256": "f9fa7db12b287d6f5f0a8d107de4bd3550a2ed4491f4bfa3a3b680524b021e0a"
+      "source_sha256": "34a73833924b4e8afe717c6030ffc826a766beb2319af9b5b9e4116ff87e72bf",
+      "sha256": "c437389654dbd393253889b3ebe0675a508c53ec059e758f888af3768e478573"
     },
     "improve-animations/AUDIT.md": {
       "source": "skills/improve-animations/AUDIT.md",
@@ -1513,25 +1537,30 @@
       "source_sha256": "e25250c49937e183cca5bc42a057d9f5407a0cacd30d0aad1a4b6d59d7b2a844",
       "sha256": "e25250c49937e183cca5bc42a057d9f5407a0cacd30d0aad1a4b6d59d7b2a844"
     },
+    "interrupt-ui/guide.md": {
+      "source": "skills/interrupt-ui/SKILL.md",
+      "source_sha256": "4a6b1d898a91b5a2c55ebfc048f6841aff02d391ed10c0012b4fa9936eab344a",
+      "sha256": "abf29167622adfef7b4836f0d2338ab594eedd176cbd5fd1f5d9904f0faab804"
+    },
     "learn-taste/guide.md": {
       "source": "skills/learn-taste/SKILL.md",
-      "source_sha256": "115897a0914197a6ec00ae2fb948c62b5439dcb847b52b05c2d451a998f4b5e2",
-      "sha256": "35634acea26ca1d4e34792620c55e253bf2b304733497120820ead75d9cfe027"
+      "source_sha256": "31c18c1aba944306f8287d6cca7b9322439f6dea3e6da84b156a7f09182f0f06",
+      "sha256": "d01f8598d2be1cb001e5403c9ffc57325303048042b511cc657733515e78e4b3"
     },
     "mobile-native/guide.md": {
       "source": "skills/mobile-native/SKILL.md",
-      "source_sha256": "971e1838238ddcf2b7562397e9632b428cd6226014dcd220bb42c15ea812f56f",
-      "sha256": "dc033c8a9a03cb473b5c4ae4c6c3629d12621e3c795c7505d3c3664553810cdf"
+      "source_sha256": "c0aea2fa96e48692e1b9c81983519810b88c28f45aed8f210195ad946114a5de",
+      "sha256": "ef8c6fdc8460f96a4ae71a13d6244b3b5b12eb414a9b8e6953c28a24236d414b"
     },
     "pick-ui-library/guide.md": {
       "source": "skills/pick-ui-library/SKILL.md",
-      "source_sha256": "c162aa883d0e98828bcba22cc2ef8e261c383cad202e840c4178b8ddf88cf1a8",
-      "sha256": "145ee037dceba36504b4603d6d0b000ecb5ca238c294e8623240832322ab5754"
+      "source_sha256": "af1a4dc45818adb1f50ddec6ee3e5d725008ebcc22b404df7a20cf3d5a1dfa29",
+      "sha256": "566cf9b43c916c6b6bbbd7fc876b5e26fba6971ecc37b09b923a52504d6fec8d"
     },
     "prototype/guide.md": {
       "source": "skills/prototype/SKILL.md",
-      "source_sha256": "45f4ca779ac7435132104780c35269bfd598992c83942bb49048a49f9f4d69ab",
-      "sha256": "5a1febc01fb613b1c1ee97c11d1b819c1faa829241ab8dd2e6d8726b98cb85fc"
+      "source_sha256": "9048cf357c72ec8e8ad3705365085065895244a183d0b73362cd6ef5a1f3a3ed",
+      "sha256": "cfd4c395453164f970f3896038dec98fb692d7e0ad76f645e0449713af3f0848"
     },
     "prototype/PICKER.md": {
       "source": "skills/prototype/PICKER.md",
@@ -1540,13 +1569,13 @@
     },
     "remove-animations/guide.md": {
       "source": "skills/remove-animations/SKILL.md",
-      "source_sha256": "228d98a3d05637f2ff8fc2d1c2bd88c14783c8c901105cac39a7ae24a4d3e408",
-      "sha256": "6f3dda2fd6b927b895f97c6fa02fb443848c68dba6eae429c0a976b1b49f6a73"
+      "source_sha256": "31a729f8956b9823457ac88cd4d9e0a347858c26a5a67ca9a2aad6615c500894",
+      "sha256": "fda5487462d3d57bc2f7af8bcc83957b6a2853e3c32de227a1ee8e726b333051"
     },
     "review-animations/guide.md": {
       "source": "skills/review-animations/SKILL.md",
-      "source_sha256": "35b842495bd9ef1be7a36225a0a73513eee84631da9633d3217964a2d88e0100",
-      "sha256": "373bebab4876349299d14ca33ae364ddf1afdc0841a3ecac48a574fb79b2cdcb"
+      "source_sha256": "846b1e1180345225e773ebdb7ef97c92fe3847ab1081b5f8ef71a9511c42efcc",
+      "sha256": "c726706142b6b98be5af215d5eb97ac93d235a79049706c834e11c749883db34"
     },
     "review-animations/STANDARDS.md": {
       "source": "skills/review-animations/STANDARDS.md",
