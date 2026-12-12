@@ -1174,8 +1174,8 @@
     },
     "impeccable/upstream/NOTICE.md": {
       "source": "skills/impeccable/upstream/NOTICE.md",
-      "source_sha256": "01bf53e5d24d64e19e9e1c33b24c37cef0d314323df7bf678c6ba22d4528a115",
-      "sha256": "01bf53e5d24d64e19e9e1c33b24c37cef0d314323df7bf678c6ba22d4528a115"
+      "source_sha256": "8c71f64b2cfcfedcb927ae7e3ef2220279f5c516611d3f5487b291add8cc1308",
+      "sha256": "8c71f64b2cfcfedcb927ae7e3ef2220279f5c516611d3f5487b291add8cc1308"
     },
     "impeccable/upstream/agents/impeccable_asset_producer.toml": {
       "source": "skills/impeccable/upstream/agents/impeccable_asset_producer.toml",
@@ -1194,8 +1194,8 @@
     },
     "impeccable/upstream/agents/impeccable_manual_edit_applier.toml": {
       "source": "skills/impeccable/upstream/agents/impeccable_manual_edit_applier.toml",
-      "source_sha256": "4b01f4eb8a49fb00bc88248735c3b5442beb1791ec71d98e6d203f268a24010b",
-      "sha256": "4b01f4eb8a49fb00bc88248735c3b5442beb1791ec71d98e6d203f268a24010b"
+      "source_sha256": "44347268ba592e436ca3a2362a81edc40c61aeef67cb3e9a3cb0e20f50967bc8",
+      "sha256": "44347268ba592e436ca3a2362a81edc40c61aeef67cb3e9a3cb0e20f50967bc8"
     },
     "impeccable/upstream/agents/impeccable_motion_reviewer.toml": {
       "source": "skills/impeccable/upstream/agents/impeccable_motion_reviewer.toml",
@@ -1204,8 +1204,8 @@
     },
     "impeccable/upstream/guide.md": {
       "source": "skills/impeccable/upstream/guide.md",
-      "source_sha256": "7c06f7835f0aecb31f5a76e80d33db2703679c44e4a93fdf3af6d180f2b7465a",
-      "sha256": "7c06f7835f0aecb31f5a76e80d33db2703679c44e4a93fdf3af6d180f2b7465a"
+      "source_sha256": "a11f791e6224801ce30ccc89ddb29f988634bd5fa91b46b61538a40397893343",
+      "sha256": "a11f791e6224801ce30ccc89ddb29f988634bd5fa91b46b61538a40397893343"
     },
     "impeccable/upstream/reference/adapt.md": {
       "source": "skills/impeccable/upstream/reference/adapt.md",
@@ -1224,13 +1224,13 @@
     },
     "impeccable/upstream/reference/animate.md": {
       "source": "skills/impeccable/upstream/reference/animate.md",
-      "source_sha256": "d314f507b836dcc0b71d8080f0a0677af3f45bf732dbcb06f398b76cdf15fe29",
-      "sha256": "d314f507b836dcc0b71d8080f0a0677af3f45bf732dbcb06f398b76cdf15fe29"
+      "source_sha256": "e9309714d669e197e953ff0e6d62d707d8f4bcfe17772ccad50a2da37d4c1be1",
+      "sha256": "e9309714d669e197e953ff0e6d62d707d8f4bcfe17772ccad50a2da37d4c1be1"
     },
     "impeccable/upstream/reference/audit.md": {
       "source": "skills/impeccable/upstream/reference/audit.md",
-      "source_sha256": "01dd616064fc52ec9a6ff466c2505a0ca53fd52eddcd2c52e7045eb9c00713c2",
-      "sha256": "01dd616064fc52ec9a6ff466c2505a0ca53fd52eddcd2c52e7045eb9c00713c2"
+      "source_sha256": "2a6e4065324cf78ac8ab1ae70f50475bf557253eb8ab571479e8f945578db256",
+      "sha256": "2a6e4065324cf78ac8ab1ae70f50475bf557253eb8ab571479e8f945578db256"
     },
     "impeccable/upstream/reference/audit.native.md": {
       "source": "skills/impeccable/upstream/reference/audit.native.md",
@@ -1239,8 +1239,8 @@
     },
     "impeccable/upstream/reference/bolder.md": {
       "source": "skills/impeccable/upstream/reference/bolder.md",
-      "source_sha256": "05b78fb0595e4d5afbf5f17470c84e89cf82f205fea3a6e9b6d8d779b7c4aab1",
-      "sha256": "05b78fb0595e4d5afbf5f17470c84e89cf82f205fea3a6e9b6d8d779b7c4aab1"
+      "source_sha256": "e8b19038cf77f744939b7052aa861f703e55207f507e9f180f0a6e5bc31e28f7",
+      "sha256": "e8b19038cf77f744939b7052aa861f703e55207f507e9f180f0a6e5bc31e28f7"
     },
     "impeccable/upstream/reference/clarify.md": {
       "source": "skills/impeccable/upstream/reference/clarify.md",
@@ -1259,8 +1259,8 @@
     },
     "impeccable/upstream/reference/craft-floor.md": {
       "source": "skills/impeccable/upstream/reference/craft-floor.md",
-      "source_sha256": "62127d8e29b9967b0f8c67f5e68a35574fd2f42a773e341243db8531c09981e7",
-      "sha256": "62127d8e29b9967b0f8c67f5e68a35574fd2f42a773e341243db8531c09981e7"
+      "source_sha256": "af89bf8e7209a4b35dec426ccab416cab543bd84740b729c42c10e309a6999bc",
+      "sha256": "af89bf8e7209a4b35dec426ccab416cab543bd84740b729c42c10e309a6999bc"
     },
     "impeccable/upstream/reference/craft.md": {
       "source": "skills/impeccable/upstream/reference/craft.md",
@@ -1274,8 +1274,8 @@
     },
     "impeccable/upstream/reference/critique.md": {
       "source": "skills/impeccable/upstream/reference/critique.md",
-      "source_sha256": "65e6536046b302562d1ba53722589845052e5ecff503aa5a1e3fb07716f38c97",
-      "sha256": "65e6536046b302562d1ba53722589845052e5ecff503aa5a1e3fb07716f38c97"
+      "source_sha256": "fdb3bfcb8620895b112ed39d9b7096f1ca4471c4bdc0fc2f60cce132db1fb7eb",
+      "sha256": "fdb3bfcb8620895b112ed39d9b7096f1ca4471c4bdc0fc2f60cce132db1fb7eb"
     },
     "impeccable/upstream/reference/degraded/asset-producer.md": {
       "source": "skills/impeccable/upstream/reference/degraded/asset-producer.md",
@@ -1294,8 +1294,8 @@
     },
     "impeccable/upstream/reference/degraded/manual-edit-applier.md": {
       "source": "skills/impeccable/upstream/reference/degraded/manual-edit-applier.md",
-      "source_sha256": "357b19acc7ef688c337a4f020633a49db23c84620b13636f9ff20d3ab934df1a",
-      "sha256": "357b19acc7ef688c337a4f020633a49db23c84620b13636f9ff20d3ab934df1a"
+      "source_sha256": "b154f8c87b6b9fb824ccb37691acf2e08f8aab5e554317736d11089b169fe179",
+      "sha256": "b154f8c87b6b9fb824ccb37691acf2e08f8aab5e554317736d11089b169fe179"
     },
     "impeccable/upstream/reference/degraded/motion-reviewer.md": {
       "source": "skills/impeccable/upstream/reference/degraded/motion-reviewer.md",
@@ -1314,28 +1314,23 @@
     },
     "impeccable/upstream/reference/doctor.md": {
       "source": "skills/impeccable/upstream/reference/doctor.md",
-      "source_sha256": "dbe7c264136a573af05c037e9ec0ce8868c613eaee32bfae31986b83bb859075",
-      "sha256": "dbe7c264136a573af05c037e9ec0ce8868c613eaee32bfae31986b83bb859075"
+      "source_sha256": "2d9d59bddb5cc675339f7558232414d2dcb89770c046b2e1f2a24c90d2e1204a",
+      "sha256": "2d9d59bddb5cc675339f7558232414d2dcb89770c046b2e1f2a24c90d2e1204a"
     },
     "impeccable/upstream/reference/document.md": {
       "source": "skills/impeccable/upstream/reference/document.md",
-      "source_sha256": "226b55902f9404a8862090f9f273e699a6088fb87dd034600bf0850dbc06ea5a",
-      "sha256": "226b55902f9404a8862090f9f273e699a6088fb87dd034600bf0850dbc06ea5a"
+      "source_sha256": "b702eab1469db230242c0dba3a59c60e8784283f2596e8e591aca60ab329f223",
+      "sha256": "b702eab1469db230242c0dba3a59c60e8784283f2596e8e591aca60ab329f223"
     },
     "impeccable/upstream/reference/extract.md": {
       "source": "skills/impeccable/upstream/reference/extract.md",
       "source_sha256": "5477ae97189e5c1236cee71a25a5ae50014429a5a2e6da28355c8021a6cdeddd",
       "sha256": "5477ae97189e5c1236cee71a25a5ae50014429a5a2e6da28355c8021a6cdeddd"
     },
-    "impeccable/upstream/reference/foundations.md": {
-      "source": "skills/impeccable/upstream/reference/foundations.md",
-      "source_sha256": "e62d83583a2e5e6b2a5fcb786faacddc938e8a13587774efc731d03c1d2fb1c0",
-      "sha256": "e62d83583a2e5e6b2a5fcb786faacddc938e8a13587774efc731d03c1d2fb1c0"
-    },
     "impeccable/upstream/reference/generate.md": {
       "source": "skills/impeccable/upstream/reference/generate.md",
-      "source_sha256": "0a91b6c22ec59bfd5c8372199f1113e7481b56e7acaa51b1bce74aa091d9e111",
-      "sha256": "0a91b6c22ec59bfd5c8372199f1113e7481b56e7acaa51b1bce74aa091d9e111"
+      "source_sha256": "cd40ecc22ca35a44a48766013b13953a2b99f0c5c7e8548412ed3524c13de700",
+      "sha256": "cd40ecc22ca35a44a48766013b13953a2b99f0c5c7e8548412ed3524c13de700"
     },
     "impeccable/upstream/reference/harden.md": {
       "source": "skills/impeccable/upstream/reference/harden.md",
@@ -1344,13 +1339,13 @@
     },
     "impeccable/upstream/reference/hooks.md": {
       "source": "skills/impeccable/upstream/reference/hooks.md",
-      "source_sha256": "6e4baca40d38a3829b5140b6f21c7cd30610c2ee11336966d758017fe94899f6",
-      "sha256": "6e4baca40d38a3829b5140b6f21c7cd30610c2ee11336966d758017fe94899f6"
+      "source_sha256": "530e32ae1582363ae3d77ed292c1bd9d6ccda23c09c37e75cb5f1b3ac8a2a81d",
+      "sha256": "530e32ae1582363ae3d77ed292c1bd9d6ccda23c09c37e75cb5f1b3ac8a2a81d"
     },
     "impeccable/upstream/reference/init.md": {
       "source": "skills/impeccable/upstream/reference/init.md",
-      "source_sha256": "9716ac531cd057fcfb2a5a131b8649c9b32bca6781e8951d4e863c18c811f45e",
-      "sha256": "9716ac531cd057fcfb2a5a131b8649c9b32bca6781e8951d4e863c18c811f45e"
+      "source_sha256": "e4c8d238994978b49d2a57071a473127ba9cf7804e59892c230aef028ba487f0",
+      "sha256": "e4c8d238994978b49d2a57071a473127ba9cf7804e59892c230aef028ba487f0"
     },
     "impeccable/upstream/reference/ios.md": {
       "source": "skills/impeccable/upstream/reference/ios.md",
@@ -1364,13 +1359,13 @@
     },
     "impeccable/upstream/reference/live-setup.md": {
       "source": "skills/impeccable/upstream/reference/live-setup.md",
-      "source_sha256": "1b4178820b9ffe559cde6e3d63ac8a0cbab1e8aeb72e9ef4c6ef69e41aab436d",
-      "sha256": "1b4178820b9ffe559cde6e3d63ac8a0cbab1e8aeb72e9ef4c6ef69e41aab436d"
+      "source_sha256": "13096bc58e6ed3e074ffd55cb6113f4eb7c0c12c50903aa4e71a7b5e225a354d",
+      "sha256": "13096bc58e6ed3e074ffd55cb6113f4eb7c0c12c50903aa4e71a7b5e225a354d"
     },
     "impeccable/upstream/reference/live.md": {
       "source": "skills/impeccable/upstream/reference/live.md",
-      "source_sha256": "2f8a2d8b31f56506cf56156d7ac0d17d620d8af831fab9fc100f0fee69567a7d",
-      "sha256": "2f8a2d8b31f56506cf56156d7ac0d17d620d8af831fab9fc100f0fee69567a7d"
+      "source_sha256": "44316d1aae634701f6a301020a041e53e7f8cb0e5d179f279bc667e8a44036f0",
+      "sha256": "44316d1aae634701f6a301020a041e53e7f8cb0e5d179f279bc667e8a44036f0"
     },
     "impeccable/upstream/reference/mode-operate.md": {
       "source": "skills/impeccable/upstream/reference/mode-operate.md",
@@ -1389,18 +1384,18 @@
     },
     "impeccable/upstream/reference/new-work-comp.md": {
       "source": "skills/impeccable/upstream/reference/new-work-comp.md",
-      "source_sha256": "77fd20eb13d49dd72fec28f3b1bb38a2bcac926bba1cdb6e84c3b2e26ed7a93e",
-      "sha256": "77fd20eb13d49dd72fec28f3b1bb38a2bcac926bba1cdb6e84c3b2e26ed7a93e"
+      "source_sha256": "2b7e988b3e77edfd5dd5fd0c23fea04798df3ec1e34f9f19123857f870aae0b3",
+      "sha256": "2b7e988b3e77edfd5dd5fd0c23fea04798df3ec1e34f9f19123857f870aae0b3"
     },
     "impeccable/upstream/reference/new-work-world.md": {
       "source": "skills/impeccable/upstream/reference/new-work-world.md",
-      "source_sha256": "08cd6e82acda3d0045e3afbcba48b6226a3a250aaa0f61cafad2ef6c2ac6d950",
-      "sha256": "08cd6e82acda3d0045e3afbcba48b6226a3a250aaa0f61cafad2ef6c2ac6d950"
+      "source_sha256": "6a8d359469e548fa2678dfe5998513279333f165f427756682106b147fc76fdb",
+      "sha256": "6a8d359469e548fa2678dfe5998513279333f165f427756682106b147fc76fdb"
     },
     "impeccable/upstream/reference/new-work.md": {
       "source": "skills/impeccable/upstream/reference/new-work.md",
-      "source_sha256": "2b05021336891a8df57574657dee6663d8c5fca854ec9779ca5d7abc0904eda7",
-      "sha256": "2b05021336891a8df57574657dee6663d8c5fca854ec9779ca5d7abc0904eda7"
+      "source_sha256": "a4c130c1e8208c3135426c0e19ffe1d07be1d563c83a67d545f896681557d8d1",
+      "sha256": "a4c130c1e8208c3135426c0e19ffe1d07be1d563c83a67d545f896681557d8d1"
     },
     "impeccable/upstream/reference/onboard.md": {
       "source": "skills/impeccable/upstream/reference/onboard.md",
@@ -1409,8 +1404,8 @@
     },
     "impeccable/upstream/reference/operate.md": {
       "source": "skills/impeccable/upstream/reference/operate.md",
-      "source_sha256": "a9d2203acd45ca33a13d5c68b02b23ed512425ac15f0e8438318ed124b43729d",
-      "sha256": "a9d2203acd45ca33a13d5c68b02b23ed512425ac15f0e8438318ed124b43729d"
+      "source_sha256": "66db3c97508195074f8dbaee1bf964dc69424c99d3d0ac2b65bc8ceac966e37f",
+      "sha256": "66db3c97508195074f8dbaee1bf964dc69424c99d3d0ac2b65bc8ceac966e37f"
     },
     "impeccable/upstream/reference/optimize.md": {
       "source": "skills/impeccable/upstream/reference/optimize.md",
@@ -1424,8 +1419,8 @@
     },
     "impeccable/upstream/reference/polish.md": {
       "source": "skills/impeccable/upstream/reference/polish.md",
-      "source_sha256": "5bd75477cbde13311b879b02d89d1bf6c592a7045a6ba6e89d6959018066f7d0",
-      "sha256": "5bd75477cbde13311b879b02d89d1bf6c592a7045a6ba6e89d6959018066f7d0"
+      "source_sha256": "447c77b2b623b9a59c40e8df5c6c4e5faaf80cec17295be9099d9c8d9c37f851",
+      "sha256": "447c77b2b623b9a59c40e8df5c6c4e5faaf80cec17295be9099d9c8d9c37f851"
     },
     "impeccable/upstream/reference/quieter.md": {
       "source": "skills/impeccable/upstream/reference/quieter.md",
@@ -1439,13 +1434,13 @@
     },
     "impeccable/upstream/reference/routing.md": {
       "source": "skills/impeccable/upstream/reference/routing.md",
-      "source_sha256": "77ae09542fbc10aa4e8b119d6fd19359908a47c13c30068d6a150bfdb50e3e10",
-      "sha256": "77ae09542fbc10aa4e8b119d6fd19359908a47c13c30068d6a150bfdb50e3e10"
+      "source_sha256": "fcd398b3e342d116dc28954cd57013b092d54ea5d193505990555b642ea35a5c",
+      "sha256": "fcd398b3e342d116dc28954cd57013b092d54ea5d193505990555b642ea35a5c"
     },
     "impeccable/upstream/reference/shape.md": {
       "source": "skills/impeccable/upstream/reference/shape.md",
-      "source_sha256": "a55f016c046cb6a27c55bd7f346375aeb506a755c4fbca19a5f92dbd42309c23",
-      "sha256": "a55f016c046cb6a27c55bd7f346375aeb506a755c4fbca19a5f92dbd42309c23"
+      "source_sha256": "e037e5165c316255fde107dadfbdd34aaf9064941c751a066bf57014d48e2317",
+      "sha256": "e037e5165c316255fde107dadfbdd34aaf9064941c751a066bf57014d48e2317"
     },
     "impeccable/upstream/reference/typeset.md": {
       "source": "skills/impeccable/upstream/reference/typeset.md",
@@ -1454,13 +1449,13 @@
     },
     "impeccable/upstream/reference/visualize.md": {
       "source": "skills/impeccable/upstream/reference/visualize.md",
-      "source_sha256": "4a32d4f3eb29db217c210135680896f3e26907b2a9d53cc0126279116520af80",
-      "sha256": "4a32d4f3eb29db217c210135680896f3e26907b2a9d53cc0126279116520af80"
+      "source_sha256": "ac820f7a2ae6529ea766624278981132a35e2c268284c76e7738a9b15537df11",
+      "sha256": "ac820f7a2ae6529ea766624278981132a35e2c268284c76e7738a9b15537df11"
     },
     "impeccable/upstream/scripts/VERSION": {
       "source": "skills/impeccable/upstream/scripts/VERSION",
-      "source_sha256": "ad293b715e631d84895611a4991dfa1d0f824c1ed575cf93edb6a51492ed9e69",
-      "sha256": "ad293b715e631d84895611a4991dfa1d0f824c1ed575cf93edb6a51492ed9e69"
+      "source_sha256": "a7f94bf3ea19f1e365fe391914734285127f1cd84e2bdfc74c244d81774910b6",
+      "sha256": "a7f94bf3ea19f1e365fe391914734285127f1cd84e2bdfc74c244d81774910b6"
     },
     "impeccable/upstream/scripts/command-metadata.json": {
       "source": "skills/impeccable/upstream/scripts/command-metadata.json",
@@ -1479,18 +1474,18 @@
     },
     "impeccable/upstream/scripts/engine-checksums.txt": {
       "source": "skills/impeccable/upstream/scripts/engine-checksums.txt",
-      "source_sha256": "343d11ab21d990cb0948efb1d7cafc97c6438bc748a9bc95a917504a7baea4d1",
-      "sha256": "343d11ab21d990cb0948efb1d7cafc97c6438bc748a9bc95a917504a7baea4d1"
+      "source_sha256": "0f62be98c57525e90bf2775264b24c0fb2d672359c44b904893b1aed03df0a6e",
+      "sha256": "0f62be98c57525e90bf2775264b24c0fb2d672359c44b904893b1aed03df0a6e"
     },
     "impeccable/upstream/scripts/impeccable": {
       "source": "skills/impeccable/upstream/scripts/impeccable",
-      "source_sha256": "44bfbfffee8c455dbae7da8190c1199efa509f4589461077e5d3138a5f46fb14",
-      "sha256": "44bfbfffee8c455dbae7da8190c1199efa509f4589461077e5d3138a5f46fb14"
+      "source_sha256": "417cb5fa7833da0c4e5342a5b7ee50df9e6eda406983f4410eff88ac3ec57f1a",
+      "sha256": "417cb5fa7833da0c4e5342a5b7ee50df9e6eda406983f4410eff88ac3ec57f1a"
     },
     "impeccable/upstream/scripts/impeccable.cmd": {
       "source": "skills/impeccable/upstream/scripts/impeccable.cmd",
-      "source_sha256": "a26f093ef228d407a4d9e04fb7218e19e536d55cce1c02b44e1a3222c3126995",
-      "sha256": "a26f093ef228d407a4d9e04fb7218e19e536d55cce1c02b44e1a3222c3126995"
+      "source_sha256": "9816c839c91200b3e23ddf3f82b851d92fccfd4faa2dbabdb87cea2cf019a83c",
+      "sha256": "9816c839c91200b3e23ddf3f82b851d92fccfd4faa2dbabdb87cea2cf019a83c"
     },
     "impeccable/upstream/scripts/live-browser-dom.js": {
       "source": "skills/impeccable/upstream/scripts/live-browser-dom.js",
@@ -1509,8 +1504,8 @@
     },
     "impeccable/upstream/scripts/live-browser.js": {
       "source": "skills/impeccable/upstream/scripts/live-browser.js",
-      "source_sha256": "a106fe7b4bb4e24667f9a7d1eabd78b54bf3ce90c9932be93f38078236bb0959",
-      "sha256": "a106fe7b4bb4e24667f9a7d1eabd78b54bf3ce90c9932be93f38078236bb0959"
+      "source_sha256": "32d7e87a6ed29afa8a46a08e086268ad20894ba9f838cf4da6fa9b1aa71b6a8b",
+      "sha256": "32d7e87a6ed29afa8a46a08e086268ad20894ba9f838cf4da6fa9b1aa71b6a8b"
     },
     "impeccable/upstream/scripts/modern-screenshot.umd.js": {
       "source": "skills/impeccable/upstream/scripts/modern-screenshot.umd.js",
@@ -1519,8 +1514,8 @@
     },
     "impeccable/upstream/source.json": {
       "source": "skills/impeccable/upstream/source.json",
-      "source_sha256": "cbc6a0012fefeff16d9f8b6adb1bc958db2a5ba78977c888b886cc2026300cde",
-      "sha256": "cbc6a0012fefeff16d9f8b6adb1bc958db2a5ba78977c888b886cc2026300cde"
+      "source_sha256": "c441f0c5e1ea78f2829f9c467706b86293d4fedd4ecc2d5927afe7e82917ecc0",
+      "sha256": "c441f0c5e1ea78f2829f9c467706b86293d4fedd4ecc2d5927afe7e82917ecc0"
     },
     "improve-animations/guide.md": {
       "source": "skills/improve-animations/SKILL.md",
