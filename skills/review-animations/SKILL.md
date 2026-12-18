@@ -106,3 +106,7 @@ Close with an explicit decision:
 This is motion-review evidence, not implementation or release approval. Do not invent findings to satisfy the format, and preserve documented design decisions and explicit user choices.
 
 Be specific and cite `file:line`. When a value is needed (a curve, a duration, a spring config), pull the exact one from [STANDARDS.md](STANDARDS.md) rather than approximating.
+
+---
+
+Before/after examples and docs for this skill: https://aiforui.dev/skills/review-animations
