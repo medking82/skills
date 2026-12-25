@@ -1521,8 +1521,8 @@
     },
     "impeccable/upstream/source.json": {
       "source": "skills/impeccable/upstream/source.json",
-      "source_sha256": "8e8161f7931af88fce95b01ba6e9d6d52a8b00828a8929b2c396a7fd8e31097d",
-      "sha256": "8e8161f7931af88fce95b01ba6e9d6d52a8b00828a8929b2c396a7fd8e31097d"
+      "source_sha256": "4373011ae3add29bee2eea83994470a26633b3706381cddf13ccedc2e0958323",
+      "sha256": "4373011ae3add29bee2eea83994470a26633b3706381cddf13ccedc2e0958323"
     },
     "improve-animations/guide.md": {
       "source": "skills/improve-animations/SKILL.md",
