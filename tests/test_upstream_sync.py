@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -83,12 +84,12 @@ class UpstreamSyncTests(unittest.TestCase):
 
     def test_source_update_rebuilds_and_commits_combined_bundle(self) -> None:
         self.add_bundle()
-        self.write(self.upstream, "skills/animate/SKILL.md", "---\nname: animate\ndescription: Updated.\n---\n# Updated guide\n")
-        self.write(self.upstream, "skills/animate/assets/new.md", "New supporting resource\n")
+        self.write(self.upstream, "skills/animate-expo/SKILL.md", "---\nname: animate-expo\ndescription: Updated.\n---\n# Updated guide\n")
+        self.write(self.upstream, "skills/animate-expo/assets/new.md", "New supporting resource\n")
         upstream = self.commit(self.upstream, "upstream content")
         self.assertTrue(self.prepare())
-        self.assertIn("# Updated guide", self.git(self.fork, "show", "HEAD:skills/design/references/animate/guide.md").stdout)
-        self.assertIn("New supporting resource", self.git(self.fork, "show", "HEAD:skills/design/references/animate/assets/new.md").stdout)
+        self.assertIn("# Updated guide", self.git(self.fork, "show", "HEAD:skills/design/references/animate-expo/guide.md").stdout)
+        self.assertIn("New supporting resource", self.git(self.fork, "show", "HEAD:skills/design/references/animate-expo/assets/new.md").stdout)
         self.git(self.fork, "merge-base", "--is-ancestor", self.initial, "HEAD")
         self.git(self.fork, "merge-base", "--is-ancestor", upstream, "HEAD")
         self.assertEqual(self.git(self.fork, "status", "--porcelain").stdout, "")
@@ -118,13 +119,13 @@ class UpstreamSyncTests(unittest.TestCase):
 
     def test_metadata_failure_after_rebuild_restores_generated_files(self) -> None:
         self.add_bundle()
-        self.write(self.upstream, "skills/animate/assets/new.md", "New resource\n")
-        self.write(self.upstream, "skills/animate/SKILL.md", "---\nname: animate\ndescription: Invalid.\ndisable-model-invocation: true\n---\n# Updated\n")
+        self.write(self.upstream, "skills/animate-expo/assets/new.md", "New resource\n")
+        self.write(self.upstream, "skills/animate-expo/SKILL.md", "---\nname: animate-expo\ndescription: Invalid.\ndisable-model-invocation: true\n---\n# Updated\n")
         self.commit(self.upstream, "invalid metadata")
         with self.assertRaisesRegex(sync.SyncError, "metadata failed validation"):
             self.prepare()
         self.assert_restored()
-        self.assertFalse((self.fork / "skills/design/references/animate/assets/new.md").exists())
+        self.assertFalse((self.fork / "skills/design/references/animate-expo/assets/new.md").exists())
 
     def test_post_merge_regression_failure_restores_fork(self) -> None:
         self.write(self.fork, "tests/test_post_merge.py", (
@@ -182,7 +183,11 @@ class UpstreamSyncTests(unittest.TestCase):
         self.assertEqual((self.fork / "README.md").read_text(), "# Customized skills\n")
 
     def relocate_emil_guide(self) -> str:
-        """Mirror the fork's split of the upstream guide into a slim entrypoint and a reference."""
+        """A fork that splits an upstream guide into a slim entrypoint and a mapped reference."""
+        mapping = patch.dict(sync.RELOCATED_UPSTREAM_FILES, {
+            "skills/emil-design-eng/SKILL.md": "skills/emil-design-eng/references/craft-guide.md"})
+        mapping.start()
+        self.addCleanup(mapping.stop)
         body = "".join(f"## Section {number}\n\nRule {number} stays as upstream wrote it.\n\n" for number in range(1, 9))
         self.write(self.upstream, "skills/emil-design-eng/SKILL.md",
                    "---\nname: emil-design-eng\ndescription: Design engineering.\n---\n\n# Design Engineering\n\n"

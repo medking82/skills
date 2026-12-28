@@ -1,7 +1,8 @@
+# Review
 
-# Reviewing Animations
+One of the six ways to use `improve-animations`. **Read-only.** Reviews the motion in a diff, a file, or a component against a high craft bar, and ends in recommended changes or no confirmed findings.
 
-A specialized review skill. It does one thing: review animation and motion code against a high craft bar. It does not write features, fix unrelated bugs, or review non-motion code. If asked to review general code, decline and point to a general review skill.
+It does not write features, fix unrelated bugs, or review non-motion code. If asked to review general code, decline and point to a general review skill. If nothing is named, review the motion in the current branch's diff.
 
 ## Operating Posture
 
@@ -9,7 +10,7 @@ Inspect motion for responsiveness, correct origin, appropriate frequency, interr
 
 The craft bar comes from Emil Kowalski's animation philosophy (animations.dev). Use the standards and remedial hierarchy to explain findings, with explicit evidence and verification gaps.
 
-For the full rule catalog (easing curves, duration tables, spring config, gestures, clip-path, performance, a11y), see [STANDARDS.md](STANDARDS.md). Read it before you write the verdict, and pull every value you recommend from it.
+For the full rule catalog (easing curves, duration tables, spring config, gestures, clip-path, performance, a11y), see [RULES.md](RULES.md). Read it before you write the verdict, and pull every value you recommend from it.
 
 ## The Ten Non-Negotiable Standards
 
@@ -21,13 +22,13 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 3. **Responsive easing.** Entering/exiting elements use `ease-out` or a strong custom curve. `ease-in` on UI is a block — it delays the moment the user watches most. Built-in CSS easings are too weak; expect custom cubic-beziers. Exception: Sonner-style toasts use 400ms `ease`.
 
-4. **Sub-300ms UI.** UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions; anything else slower on a UI element needs justification or it's a finding. Per-element budgets live in [STANDARDS.md](STANDARDS.md).
+4. **Sub-300ms UI.** UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions; anything else slower on a UI element needs justification or it's a finding. Per-element budgets live in [RULES.md](RULES.md).
 
 5. **Origin & physical correctness.** Popovers/dropdowns/tooltips scale from their trigger (`transform-origin`), not center. Never animate from `scale(0)` — start from `scale(0.9–0.97)` + opacity (Modals are exempt — they stay centered.)
 
-6. **Interruptibility.** Rapidly-triggered or gesture-driven motion (toasts, toggles, drags) must be interruptible — CSS transitions or springs that retarget from current state, not keyframes that restart from zero.
+6. **Interruptibility.** Motion on an element that can change course mid-way (a toggle, a drag, a toast that gets dismissed or pushed up) must be interruptible — CSS transitions or springs that retarget from current state, not keyframes that restart from zero. Say what interrupts it. Another toast arriving doesn't restart this one.
 
-7. **Performance appropriate to the interaction.** Prefer `transform` and `opacity`; `clip-path` and measured height (accordions) are the documented exceptions, and an isolated indicator can be another. Verify the cost before flagging necessary layout animation. Check actual library behavior and runtime evidence before claiming that a property is hardware accelerated: Motion `x`/`y`/`scale` shorthands are hardware accelerated from `motion` 14.2 but run on the main thread before it, and layout animations run on the main thread in every version.
+7. **Performance appropriate to the interaction.** Prefer `transform` and `opacity`; `clip-path`, measured height (accordions), and a crossfade's `filter: blur()` under 20px are the documented exceptions, and an isolated indicator can be another. Verify the cost before flagging necessary layout animation. Check actual library behavior and runtime evidence before claiming that a property is hardware accelerated: Motion `x`/`y`/`scale` shorthands are hardware accelerated from `motion` 14.2 but run on the main thread before it, and layout animations run on the main thread in every version.
 
 8. **Accessibility.** `prefers-reduced-motion` is honored (gentler, not zero — keep opacity/color, drop movement). Hover animations are gated behind `@media (hover: hover) and (pointer: fine)`.
 
@@ -39,20 +40,20 @@ Every animation in the diff is measured against these. A violation is a finding.
 
 Flag these on sight, hard:
 
-- `transition: all` (unbounded property animation)
+- `transition: all`, or a transition with no property named, which means `all`
 - `scale(0)` entrances; a pure fade is valid when appropriate, including reduced-motion variants
 - `ease-in` on any UI interaction; weak built-in easing on a deliberate animation (Sonner-style toast `ease` excepted)
 - Animation on a keyboard shortcut, command-palette toggle, or 100+/day action
 - UI duration > 300ms with no stated reason
 - `transform-origin: center` on a trigger-anchored popover/dropdown/tooltip
-- Keyframes on toasts, toggles, or anything added/triggered rapidly
+- Keyframes on an element that's toggled, dragged, or moved again before it settles
 - Unnecessary or demonstrably costly layout animation, accounting for documented accordion/indicator exceptions
 - Motion `x`/`y`/`scale` props (before `motion` 14.2) or layout animations on motion that runs while the page is busy
 - Updating a CSS variable on a parent to drive a child transform (style recalc storm)
 - Missing `prefers-reduced-motion` handling on movement
 - Ungated `:hover` motion
 - Symmetric enter/exit timing on a press-and-release or hold interaction
-- Everything-at-once entrance where a 30–80ms stagger belongs (non-uniform, one entrance per container; see `../choreograph/SKILL.md`)
+- Everything-at-once entrance where a 30–80ms stagger belongs (non-uniform, one entrance per container; see the `choreograph` skill)
 
 ## Remedial Preference Hierarchy
 
@@ -67,6 +68,16 @@ When proposing fixes, prefer earlier moves over later ones:
 7. **Asymmetric timing** — slow the deliberate phase, snap the response.
 8. **Polish** — blur to mask crossfades, stagger for groups, `@starting-style` for entry, spring for "alive" elements.
 9. **Accessibility & cohesion** — add reduced-motion + hover gating; tune to match the component's personality.
+
+## The fix has to work as written
+
+People paste the "After" column. Before you send it, check that:
+
+- it defines every variable it uses, or uses the literal curve
+- swapping `scale(0)` for `scale(0.95)` doesn't leave an invisible element that still takes clicks and focus (see the closed-state rule in [RULES.md](RULES.md)). Put `visibility` in the code, not in a note under it
+- deleting an animation doesn't leave the element stuck at `opacity: 0`
+
+Only claim what the code shows. If a problem depends on how it's mounted or triggered, say what you're assuming.
 
 ## Required Output Format
 
@@ -101,8 +112,4 @@ Close with an explicit decision:
 
 This is motion-review evidence, not implementation or release approval. Do not invent findings to satisfy the format, and preserve documented design decisions and explicit user choices.
 
-Be specific and cite `file:line`. When a value is needed (a curve, a duration, a spring config), pull the exact one from [STANDARDS.md](STANDARDS.md) rather than approximating.
-
----
-
-Before/after examples and docs for this skill: https://aiforui.dev/skills/review-animations
+Be specific and cite `file:line`. When a value is needed (a curve, a duration, a spring config), pull the exact one from [RULES.md](RULES.md) rather than approximating.

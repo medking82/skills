@@ -38,7 +38,18 @@ surface. Measure expensive blur/capture work in the target app before adopting c
 Motion and material effects are optional communication layers. Respect `prefers-reduced-motion` by
 removing large travel, parallax, and elastic overshoot while retaining short opacity/color changes
 or an equivalent static state. Where supported, respect `prefers-reduced-transparency` with a more
-opaque surface. Maintain visible keyboard focus and a useful contrast mode. Sound and vibration
+opaque surface, and do the same for `prefers-contrast: more`. Set the surface and its text together,
+after the light and dark rules, so that dark mode does not end up with light text on white:
+
+```css
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .toolbar { background: Canvas; color: CanvasText; backdrop-filter: none; }
+}
+```
+
+`Canvas` and `CanvasText` follow the element's `color-scheme`. In an app with its own theme class,
+use that theme's solid surface and text tokens instead. Check both settings together, in light and
+in dark. Do not add a dark version to an app that only has a light one. Maintain visible keyboard focus and a useful contrast mode. Sound and vibration
 are optional, platform-dependent enhancements; never make them the only confirmation.
 
 Check focus order, focus visibility, contrast, enlarged text, horizontal overflow, and the usable

@@ -47,7 +47,7 @@ class DesignBundleTests(unittest.TestCase):
         self.assertTrue(bundle.build(self.repo))
         manifest = json.loads((self.root / "sources.json").read_text())
         self.assertEqual(set(manifest["modes"]), set(bundle.MODES))
-        self.assertEqual(len(manifest["modes"]), 17)
+        self.assertEqual(len(manifest["modes"]), len(bundle.MODES))
         for mode in bundle.MODES:
             source = self.repo / "skills" / mode
             destination = self.root / mode
@@ -69,12 +69,12 @@ class DesignBundleTests(unittest.TestCase):
 
     def test_stale_source_check_has_no_mutations_and_build_refreshes(self) -> None:
         bundle.build(self.repo)
-        self.write("skills/animate/references/detail.md", "New detail\n")
+        self.write("skills/animate-expo/references/detail.md", "New detail\n")
         before = self.snapshot()
         self.assertFalse(bundle.build(self.repo, check=True))
         self.assertEqual(self.snapshot(), before)
         bundle.build(self.repo)
-        self.assertEqual((self.root / "animate/references/detail.md").read_text(), "New detail\n")
+        self.assertEqual((self.root / "animate-expo/references/detail.md").read_text(), "New detail\n")
         self.assertTrue(bundle.build(self.repo, check=True))
 
     def test_missing_bundle_check_does_not_create_destination(self) -> None:
@@ -85,12 +85,12 @@ class DesignBundleTests(unittest.TestCase):
 
     def test_only_previous_manifest_owned_obsolete_files_are_removed(self) -> None:
         bundle.build(self.repo)
-        self.write("skills/design/references/animate/notes.md", "Keep my notes\n")
-        (self.repo / "skills/animate/assets/data.bin").unlink()
+        self.write("skills/design/references/animate-expo/notes.md", "Keep my notes\n")
+        (self.repo / "skills/animate-expo/assets/data.bin").unlink()
         self.assertFalse(bundle.build(self.repo, check=True))
         bundle.build(self.repo)
-        self.assertFalse((self.root / "animate/assets/data.bin").exists())
-        self.assertEqual((self.root / "animate/notes.md").read_text(), "Keep my notes\n")
+        self.assertFalse((self.root / "animate-expo/assets/data.bin").exists())
+        self.assertEqual((self.root / "animate-expo/notes.md").read_text(), "Keep my notes\n")
 
     def test_unowned_collision_fails_before_any_write(self) -> None:
         self.write("skills/design/references/write-swift/guide.md", "User guide\n")
@@ -101,7 +101,7 @@ class DesignBundleTests(unittest.TestCase):
 
     def test_generated_local_edits_fail_before_other_stale_files_are_updated(self) -> None:
         bundle.build(self.repo)
-        self.write("skills/animate/references/detail.md", "New source\n")
+        self.write("skills/animate-expo/references/detail.md", "New source\n")
         self.write("skills/design/references/write-swift/guide.md", "Local override\n")
         before = self.snapshot()
         with self.assertRaisesRegex(bundle.BundleError, "local edits"):
@@ -112,8 +112,8 @@ class DesignBundleTests(unittest.TestCase):
         bundle.build(self.repo)
         path = self.root / "sources.json"
         manifest = json.loads(path.read_text())
-        manifest["files"]["animate/../../escape.md"] = {
-            "source": "skills/animate/../../escape.md", "sha256": "0" * 64, "source_sha256": "0" * 64,
+        manifest["files"]["animate-expo/../../escape.md"] = {
+            "source": "skills/animate-expo/../../escape.md", "sha256": "0" * 64, "source_sha256": "0" * 64,
         }
         path.write_text(json.dumps(manifest))
         before = self.snapshot()
@@ -132,11 +132,11 @@ class DesignBundleTests(unittest.TestCase):
         self.assertEqual((self.root / "new-mode/guide.md").read_text(), "# New\n")
 
     def test_inventory_order_is_portable_across_windows_and_linux(self) -> None:
-        self.write("skills/animate/assets/Upper.md", "Upper\n")
-        self.write("skills/animate/assets/lower.md", "Lower\n")
+        self.write("skills/animate-expo/assets/Upper.md", "Upper\n")
+        self.write("skills/animate-expo/assets/lower.md", "Lower\n")
         bundle.build(self.repo)
         manifest = json.loads((self.root / "sources.json").read_text())
-        paths = [name for name in manifest["files"] if name.startswith("animate/assets/")]
+        paths = [name for name in manifest["files"] if name.startswith("animate-expo/assets/")]
         self.assertEqual(paths, sorted(paths))
 
     def test_missing_core_route_still_stops_without_mutation(self) -> None:
@@ -155,7 +155,7 @@ class DesignBundleTests(unittest.TestCase):
 
     def test_missing_owned_output_is_detected_and_recreated(self) -> None:
         bundle.build(self.repo)
-        path = self.root / "animate/guide.md"
+        path = self.root / "animate-expo/guide.md"
         expected = path.read_bytes()
         path.unlink()
         before = self.snapshot()
@@ -165,7 +165,7 @@ class DesignBundleTests(unittest.TestCase):
         self.assertEqual(path.read_bytes(), expected)
 
     def test_case_insensitive_generated_collision_is_rejected(self) -> None:
-        self.write("skills/animate/Guide.md", "Conflicts with generated guide\n")
+        self.write("skills/animate-expo/Guide.md", "Conflicts with generated guide\n")
         before = self.snapshot()
         with self.assertRaisesRegex(bundle.BundleError, "case-insensitive"):
             bundle.build(self.repo)
@@ -182,7 +182,7 @@ class DesignBundleTests(unittest.TestCase):
 
     def test_unprotected_git_checkout_reproduces_byte_hash_drift(self) -> None:
         bundle.build(self.repo)
-        source = self.repo / "skills/animate/SKILL.md"
+        source = self.repo / "skills/animate-expo/SKILL.md"
         original = source.read_bytes()
         self.git("init")
         self.git("add", "--all")
@@ -199,7 +199,7 @@ class DesignBundleTests(unittest.TestCase):
 
     def test_repository_attributes_preserve_bundle_across_checkout_eol_policies(self) -> None:
         self.write(".gitattributes", (REPO_ROOT / ".gitattributes").read_bytes())
-        self.write("skills/animate/assets/crlf.txt", b"Text asset\r\nSecond line\r\n")
+        self.write("skills/animate-expo/assets/crlf.txt", b"Text asset\r\nSecond line\r\n")
         bundle.build(self.repo)
         before = {p.relative_to(self.repo).as_posix(): p.read_bytes()
                   for p in (self.repo / "skills").rglob("*") if p.is_file()}

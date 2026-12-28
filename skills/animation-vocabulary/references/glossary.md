@@ -36,6 +36,7 @@ _A curated terminology snapshot from Emil Kowalski's animation vocabulary._
 - **Morph** — One shape smoothly turns into another shape, e.g. Dynamic Island.
 - **Shared element transition** — An element travels and transforms from one position into another, like a thumbnail expanding into a card.
 - **Layout animation** — When an element's size or position changes, it animates to the new spot instead of snapping.
+- **Sliding tab indicator** — One highlight moves from the old tab to the one you picked, instead of disappearing and showing up again. Also called a sliding pill, and often built as a layout animation.
 - **Accordion / Collapse** — A section smoothly expands and collapses its height to show or hide content.
 - **Direction-aware transition** — Content slides one way going forward and the opposite way going back, so navigation has a sense of direction.
 
@@ -94,7 +95,8 @@ _A curated terminology snapshot from Emil Kowalski's animation vocabulary._
 - **Line drawing** — An SVG path that draws itself in, like an invisible pen tracing it.
 - **Text morph** — Text that animates character by character when it changes, drawing attention to the new value.
 - **Skeleton / Shimmer** — A placeholder with a moving sheen shown while content loads.
-- **Number ticker** — Digits rolling or counting up to a value.
+- **Number ticker** — Each digit rolls up or down to its new value, like an odometer or a slot machine.
+- **Count-up** — A number runs through the values in between until it lands on the final one. The digits change in place, they don't roll.
 - **Tabular numbers** — Fixed-width digits so numbers don't shift around as they change. Essential for tickers, timers, and counters.
 - **Typewriter** — Text appearing one character at a time, as if being typed.
 

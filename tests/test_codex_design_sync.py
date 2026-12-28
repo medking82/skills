@@ -234,7 +234,7 @@ class CodexDesignSyncTests(unittest.TestCase):
         source = ROOT / "skills/design"
         current = {p.relative_to(source).as_posix(): p.read_bytes()
                    for p in source.rglob("*") if p.is_file()}
-        self.assertIn("animation-performance", updater.validate_package(current))
+        self.assertIn("improve-animations", updater.validate_package(current))
 
 
 if __name__ == "__main__":
