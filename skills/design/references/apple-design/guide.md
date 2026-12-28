@@ -12,7 +12,7 @@ or SwiftUI support. Read the materials reference for native effects and fallback
 
 This is a maintained adaptation of [Emil's apple-design](https://github.com/emilkowalski/skills/tree/main/skills/apple-design),
 not an Apple SDK or an automatic feed of HIG changes. Upstream was compared at
-`85e8e2363b713506e1d5b6e07a0eb2da66be1bc3` on 2026-09-16. Keep the focused references and
+`3ee2f065beba5b627beba0217d79d17b9c2a8423` on 2026-12-28. Keep the focused references and
 platform checks when incorporating later changes; verify current official documentation before
 claiming support for a new API. Repository sync and updating installed copies are separate actions.
 

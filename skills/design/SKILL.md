@@ -52,7 +52,7 @@ ordinary new work). Read the linked playbook directly; the Impeccable mode guide
 upstream command table are not required first. `harden` fixes edge cases inside the
 requested work; `break-ui` only stress-tests with worst-case data and stays opt-in.
 Smoother or janky existing motion (流畅、丝滑、掉帧) belongs to the motion modes below
-(`animation-performance`, `improve-animations`), not `animate`, which adds new motion.
+(`improve-animations`), not the `animate` playbook, which adds new motion.
 Choose the playbook or mode from the request before looking for project files. Honor
 aliases and platform-specific references in the
 [upstream command table](references/impeccable/upstream/guide.md#commands).
@@ -64,7 +64,7 @@ permissions; an ordinary design request does not start them.
 Consider intent and context, not isolated keyword matches. A typography request
 is not automatically a layout request, and a request for component feedback is
 not automatically a full shipping polish. Explicit animation review still uses
-`review-animations` unless the user selects an Impeccable playbook too. Keep the
+the `review` way of `improve-animations` unless the user selects an Impeccable playbook too. Keep the
 other opt-in modes and the general mode table below available for their actual
 purposes. For multiple selected playbooks, follow any stated order; otherwise
 choose a sensible order within scope. Clarify only an actual unresolved conflict.
@@ -104,28 +104,33 @@ Examples are routing expectations, not a claim that a model has been tested:
 | --- | --- |
 | Distinctive visual direction, broader UI composition or an explicitly requested visual critique | [impeccable](references/impeccable/guide.md) |
 | New marketing, brand or campaign web page or landing page from scratch, a named Hallmark redesign, or an audit of a web page for AI tells (去 AI 味) | [hallmark](references/hallmark/guide.md) |
-| Component feedback, cohesion or accessibility outside selected playbooks | [emil-design-eng](references/emil-design-eng/guide.md) |
-| Implement web motion or transitions | [animate](references/animate/guide.md) |
+| Implement web motion or transitions; component feedback, cohesion or accessibility outside selected playbooks | [emil-design-eng](references/emil-design-eng/guide.md) |
 | Coordinate several elements that move together: stagger, sequencing, entrances, view swaps or multi-step transitions | [choreograph](references/choreograph/guide.md) |
 | Build or fix web drag, swipe, sheet, drawer, fling or hold-to-confirm interactions that must track the finger and stay interruptible | [gestures](references/gestures/guide.md) |
 | Implement React Native / Expo motion, gestures or haptics | [animate-expo](references/animate-expo/guide.md) |
-| Fix janky or dropping-frame web animation, or work inside the frame budget | [animation-performance](references/animation-performance/guide.md) |
+| Fix janky or dropping-frame web animation, or work inside the frame budget | [improve-animations](references/improve-animations/guide.md), [`performance`](references/improve-animations/PERFORMANCE.md) |
 | Diagnose or fix layout shifts during loading or interaction | [fix-layout-shift](references/fix-layout-shift/guide.md) |
-| Fix motion that jumps or ignores input when interrupted | [interrupt-ui](references/interrupt-ui/guide.md) |
-| Remove excessive or unnecessary motion | [remove-animations](references/remove-animations/guide.md) |
+| Fix motion that jumps or ignores input when interrupted | [improve-animations](references/improve-animations/guide.md), [`interrupt`](references/improve-animations/INTERRUPT.md) |
+| Remove excessive or unnecessary motion | [improve-animations](references/improve-animations/guide.md), [`remove`](references/improve-animations/REMOVE.md) |
 | Name a described animation or effect | [animation-vocabulary](references/animation-vocabulary/guide.md) |
 | Apple interaction principles, springs, materials, typography or iPhone Home Screen apps | [apple-design](references/apple-design/guide.md) |
 | Fix mobile-web viewport, touch, scroll, safe-area or browser behavior | [mobile-native](references/mobile-native/guide.md) |
 | Set up, style or troubleshoot Sonner toasts | [ask-sonner](references/ask-sonner/guide.md) |
 | Swift implementation, concurrency or performance in a native-app task | [write-swift](references/write-swift/guide.md) |
-| Find useful motion opportunities in existing UI | [find-animation-opportunities](references/find-animation-opportunities/guide.md) |
-| Audit a codebase's existing motion and propose improvements | [improve-animations](references/improve-animations/guide.md) |
+| Find useful motion opportunities in existing UI | [improve-animations](references/improve-animations/guide.md), [`find`](references/improve-animations/FIND.md) |
+| Audit a codebase's existing motion and propose improvements | [improve-animations](references/improve-animations/guide.md), [`audit`](references/improve-animations/AUDIT.md) |
 | Explicitly stress-test UI with worst-case data or find data edge cases | [break-ui](references/break-ui/guide.md) |
-| Explicitly critique motion or review an animation diff | [review-animations](references/review-animations/guide.md) |
+| Explicitly critique motion or review an animation diff | [improve-animations](references/improve-animations/guide.md), [`review`](references/improve-animations/REVIEW.md) |
 | Explicitly choose or compare UI libraries | [pick-ui-library](references/pick-ui-library/guide.md) |
 | Explicitly explore different UI variants behind a visual picker | [prototype](references/prototype/guide.md) |
 | Explicitly capture design corrections and preferences from the current session in DESIGN.md | [learn-taste](references/learn-taste/guide.md) |
 | Explicitly ask Emil which skill or short workflow fits the situation | [ask-emil](references/ask-emil/guide.md) |
+
+`improve-animations` has six ways, one file each. Read its guide and the one way the request
+needs, plus `RULES.md` when that file points there. Requests that name a retired mode go to its
+replacement: `animate` is `emil-design-eng` (the Impeccable `animate` playbook is unchanged);
+`review-animations`, `find-animation-opportunities`, `remove-animations`, `interrupt-ui` and
+`animation-performance` are the `review`, `find`, `remove`, `interrupt` and `performance` ways.
 
 The [mode inventory](references/sources.json) lists all bundled modes, including
 new modes from upstream, with descriptions, guide paths and invocation policy.
@@ -151,7 +156,7 @@ mode and read its guide. No external routing helper or second opinion is involve
 Explicit mode names, clear single-mode requests and ordinary component polish need no
 extra routing deliberation; choose from the table above directly.
 
-For an unresolved choice involving `remove-animations` or a newly indexed mode, compare
+For an unresolved choice involving the ways of `improve-animations` or a newly indexed mode, compare
 only the relevant allowed mode names and descriptions from the inventory, and keep a
 no-match outcome available when none fits. Explicit modes and independent requested
 outcomes need no choice.
@@ -162,7 +167,7 @@ playbooks. Neither selection grants permission or proves work.
 If a selected playbook leaves a genuine choice between additional mode guides,
 choose between them the same way; a playbook selection does not suppress that choice.
 
-Candidates exclude the four explicit modes below unless the actual user request
+Candidates exclude the explicit modes and the `review` way below unless the actual user request
 authorizes one; mode selection does not expand task scope. Preserve the user's model,
 effort, Fast, tool bans and UI copy preferences. The main LLM owns the final route,
 design judgment and validation. `native-review` remains the owner of admitted code
@@ -170,8 +175,8 @@ review; a routing ambiguity does not start one.
 
 ## Invocation and scope
 
-The four explicit modes remain opt-in: `prototype`, `pick-ui-library`,
-`review-animations`, and `break-ui`. Mentioning `$design` alone does not select them. Select
+These remain opt-in: the modes `prototype`, `pick-ui-library` and `break-ui`, and the
+`review` way of `improve-animations`. Mentioning `$design` alone does not select them. Select
 them when the user asks for variants/prototyping, dependency recommendations/comparison,
 a motion critique/review, or UI stress-testing with worst-case data or data edge cases
 respectively. Ordinary UI building or polish does not require a picker, library-selection
@@ -184,7 +189,7 @@ A request to stress-test alone does not authorize redesign or production control
 Names of other design Skills inside the guides refer to the modes in the table above.
 Follow the local guide link when a mode change is warranted; no separate Skill installation
 is required. Do not automatically chain modes or invoke a mode outside the user's scope.
-`review-animations` provides design evidence and does not replace a repository's code-review
+The `review` way provides design evidence and does not replace a repository's code-review
 or release owner.
 
 ## Apply guidance to the actual project

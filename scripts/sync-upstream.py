@@ -16,13 +16,12 @@ BOT_IDENTITY = (
 )
 
 
-# The fork moved most of these upstream files' bodies into fork-owned references.
-# Git cannot follow moved text, so an upstream edit there always conflicts. The
-# sync keeps the fork's entrypoint and applies the same upstream patch to the
-# reference instead; a hunk without matching context still stops the sync.
-RELOCATED_UPSTREAM_FILES = {
-    "skills/emil-design-eng/SKILL.md": "skills/emil-design-eng/references/craft-guide.md",
-}
+# Upstream files whose bodies the fork moved into fork-owned references, mapped to
+# the reference. Git cannot follow moved text, so an upstream edit there always
+# conflicts. The sync keeps the fork's entrypoint and applies the same upstream
+# patch to the reference; a hunk without matching context still stops the sync.
+# Empty while the fork keeps every upstream body in its upstream file.
+RELOCATED_UPSTREAM_FILES: dict[str, str] = {}
 
 
 class SyncError(RuntimeError):

@@ -30,12 +30,16 @@ indexed with their descriptions and invocation policies. Missing core routes,
 generated-file drift, invalid metadata, and merge conflicts halt publication and
 abort the merge.
 
-The fork moved most of `skills/emil-design-eng/SKILL.md` into
-`references/craft-guide.md`. Git cannot follow moved text, so `RELOCATED_UPSTREAM_FILES`
-in `scripts/sync-upstream.py` maps that upstream file to the fork's reference. When
+Git cannot follow text the fork moves into another file, so `RELOCATED_UPSTREAM_FILES`
+in `scripts/sync-upstream.py` can map an upstream file to the fork's reference. It is
+empty since 2026-12-28: upstream 2.0.0 rewrote `emil-design-eng`, and the fork now keeps
+that file in place with small edits instead of a separate `craft-guide.md`. When
 only mapped files conflict, the sync keeps the fork's entrypoint and applies the same
 upstream patch to the reference; any hunk without matching context still stops the
 sync. Add a mapping whenever the fork moves upstream text into another file.
+
+A mode retired upstream needs its row moved to the replacement, and its name removed from
+`MODES` in `scripts/build-design-skill.py`.
 
 A new upstream mode also needs a row in the `/design` router table: the Windows
 updater rejects a published package whose router does not link every bundled guide,

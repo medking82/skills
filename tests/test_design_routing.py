@@ -97,7 +97,21 @@ class DesignRoutingTests(unittest.TestCase):
                      "authorization to edit", "does not automatically start a browser"):
             with self.subTest(rule=rule):
                 self.assertIn(rule, self.section)
-        self.assertIn("[review-animations](references/review-animations/guide.md)", self.router)
+        self.assertIn("[`review`](references/improve-animations/REVIEW.md)", self.router)
+        self.assertIn("`review` way of `improve-animations`", self.router.split("## Invocation and scope\n", 1)[1])
+
+    def test_every_router_and_guide_link_opens_a_bundled_file(self):
+        # A mode retired upstream must not leave a route or a guide pointing at nothing.
+        guides = [DESIGN / "SKILL.md"] + [
+            path for mode in (DESIGN / "references").iterdir() if mode.is_dir() and mode.name not in {"hallmark", "impeccable"}
+            for path in mode.rglob("*.md")]
+        for path in guides:
+            text = re.sub(r"```.*?```", "", path.read_text(encoding="utf-8"), flags=re.DOTALL)
+            for target in re.findall(r"\]\((?!https?:|mailto:|/|#)([^)\s]+)\)", text):
+                with self.subTest(source=path.relative_to(DESIGN).as_posix(), target=target):
+                    file = path.parent / target.split("#")[0]
+                    # The bundle keeps guide bodies byte for byte; a mode's SKILL.md is its guide.md here.
+                    self.assertTrue(file.exists() or file.name == "SKILL.md" and file.with_name("guide.md").exists())
 
     def test_hallmark_is_scoped_to_new_web_pages_and_ai_tell_audits(self):
         self.assertIn("[hallmark](references/hallmark/guide.md)", self.router)

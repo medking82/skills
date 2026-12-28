@@ -28,7 +28,6 @@ EXPLICIT_ONLY_SKILLS = {
     "break-ui",
     "pick-ui-library",
     "prototype",
-    "review-animations",
 }
 SKILL_NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TOP_LEVEL_KEY_PATTERN = re.compile(r"^([A-Za-z0-9_-]+):(?:\s*(.*))?$")
